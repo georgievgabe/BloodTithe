@@ -1,0 +1,68 @@
+# Blood Tithe
+
+A World of Warcraft addon for guild PvP kill quotas. Every member owes the guild a set number of kills each period: the **tithe**. Blood Tithe tracks each member's progress, shares it across the guild automatically, and shows who has paid and who still owes.
+
+## Features
+
+- **Automatic kill tracking**: counts honorable kills and killing blows on enemy players. Both are always recorded, so officers can switch which one counts without anyone losing progress.
+- **Guild-wide roster**: see every member's progress for the current period, with paid / owing status.
+- **Officer-controlled rules**: quota, period length (daily, weekly or monthly), counted kill type, reset day and hour (UTC), which ranks can edit the rules, and which ranks are exempt.
+- **Guild sync**: progress and rules are shared over hidden addon messages. Members who log in later catch up from one online guildmate, including missed history.
+- **History, Wall of Shame and leaderboards**: finished periods are archived so you can see who missed the tithe and who topped the charts this period, last period and all time.
+- **Reminders and toasts**: an on-screen toast when you score a kill or pay your tithe, a reminder at login, and warnings 24 hours and 2 hours before the period resets if you still owe.
+- **Officer reports**: post current standings or last period's results to officer or guild chat.
+- **Optional announcements**: officers can turn on an automatic guild chat message when someone pays their tithe.
+- **Minimap button**: shows your progress, time until reset and how many guildmates have paid. The icon turns red while you still owe.
+
+## Installation
+
+1. Download this repository (**Code → Download ZIP**) or clone it.
+2. Put the folder in your WoW AddOns directory and make sure it's named `BloodTithe`:
+   ```
+   World of Warcraft/<game version>/Interface/AddOns/BloodTithe/BloodTithe.toc
+   ```
+3. Restart the game or type `/reload`, then enable **Blood Tithe** in the AddOns list.
+
+Every guild member who should be tracked needs the addon installed.
+
+## Usage
+
+| Command | What it does |
+|---|---|
+| `/tithe` | Open the roster window |
+| `/tithe status` | Show your progress and time until the period resets |
+| `/tithe config` | Edit the guild rules (officers) |
+| `/tithe sync` | Ask online guildmates to resend their data |
+| `/tithe shame` | Open the Wall of Shame |
+| `/tithe top` | Open the leaderboards |
+| `/tithe report` | Post current standings to officer chat (`/tithe report guild` for guild chat) |
+| `/tithe report last` | Post last period's results (`/tithe report last guild` for guild chat) |
+| `/tithe minimap` | Show or hide the minimap button |
+
+`/bloodtithe` works as an alias for `/tithe`.
+
+**Minimap button:** left-click opens the roster, right-click opens the guild rules, and dragging moves the button around the minimap.
+
+## Guild rules
+
+By default, only the Guild Master and the rank directly below can change the rules. The defaults are:
+
+| Setting | Default |
+|---|---|
+| Quota | 25 kills |
+| Period | Weekly |
+| Counted kills | Honorable kills |
+| Weekly reset | Monday, 00:00 UTC |
+| Exempt ranks | None |
+| Guild chat announcements | Off |
+
+Rules changes spread to everyone in the guild through sync, and the most recent edit wins. Periods are based on server time (UTC), so every member agrees on when a period starts and ends.
+
+## Notes
+
+- Killing blows are counted from the combat log. If a client restricts combat log access for addons, Blood Tithe falls back to honorable kills only and tells you so.
+- Data is saved in `BloodTitheDB` (shared by your account, per guild) and `BloodTitheCharDB` (per character).
+
+## Version
+
+0.3.0
