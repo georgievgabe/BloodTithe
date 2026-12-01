@@ -68,6 +68,10 @@ Rules changes spread to everyone in the guild through sync, and the most recent 
 - Killing blows are counted from the combat log. If a client restricts combat log access for addons, Blood Tithe falls back to honorable kills only and tells you so.
 - Data is saved in `BloodTitheDB` (shared by your account, per guild) and `BloodTitheCharDB` (per character).
 
+## License
+
+MIT. See [LICENSE](LICENSE).
+
 ## Version
 
 0.4.0

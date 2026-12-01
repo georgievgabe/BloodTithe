@@ -1,0 +1,4 @@
+# Keep project-page and repo files out of the addon zip (git archive / packager).
+.gitattributes export-ignore
+docs/ export-ignore
+media/ export-ignore
