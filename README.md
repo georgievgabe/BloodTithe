@@ -16,12 +16,14 @@ A World of Warcraft addon for guild PvP kill quotas. Every member owes the guild
 
 ## Installation
 
-1. Download this repository (**Code → Download ZIP**) or clone it.
-2. Put the folder in your WoW AddOns directory and make sure it's named `BloodTithe`:
+1. Go to the [**latest release**](https://github.com/georgievgabe/BloodTithe/releases/latest) and download `BloodTithe-<version>.zip` under **Assets**.
+2. Extract it into your WoW AddOns directory. You should end up with:
    ```
    World of Warcraft/<game version>/Interface/AddOns/BloodTithe/BloodTithe.toc
    ```
-3. Restart the game or type `/reload`, then enable **Blood Tithe** in the AddOns list.
+3. Restart the game, then enable **Blood Tithe** in the AddOns list on the character select screen.
+
+> **Don't use the green "Code → Download ZIP" button.** It gives you a folder called `BloodTithe-main`, and WoW ignores any addon whose folder name doesn't match its `.toc` file, so the addon won't show up at all. If you already did this, rename the folder to `BloodTithe`.
 
 Every guild member who should be tracked needs the addon installed.
 
