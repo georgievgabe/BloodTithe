@@ -39,7 +39,10 @@ end
 -- Called by tracking when the counted kill total goes up.
 function BT:OnKillsGained(gained, total)
     local quota = self:Config().quota
-    if quota > 0 and total >= quota and total - gained < quota then
+    local paidNow = quota > 0 and total >= quota and total - gained < quota
+    if self:KillPopupEnabled() then
+        self:ShowKillPopup(gained, total, quota, paidNow)
+    elseif paidNow then
         self:ShowToast(("|cff40ff40Tithe paid!|r  %d / %d"):format(total, quota), 4)
     else
         self:ShowToast(("|cffff3030+%d tithe|r  |cffffffff%d / %d|r"):format(gained, total, quota))

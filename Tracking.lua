@@ -16,6 +16,38 @@ local function lifetimeHK()
     return tonumber(hk)
 end
 
+-- A jump this big from a reading of 0 means that 0 was bogus, not that this
+-- many kills just happened.
+local BOGUS_ZERO_JUMP = 50
+
+-- Honorable kills come from the lifetime counter, which never goes down.
+-- Around loading screens it can briefly read 0 or be unavailable. Treating that
+-- as a drop would wipe this period's count, and the next good reading would
+-- then "gain" all those kills back, causing a kill toast out of nowhere.
+-- So only real increases since the last good reading are added to c.hk.
+local function readHonorKills(c)
+    local now = lifetimeHK()
+    if not now then return end
+
+    if c.hkBase then
+        -- 0.3.0 stored a baseline instead: convert once a sane reading arrives.
+        if now < c.hkBase then return end
+        c.hk, c.hkLast, c.hkBase = now - c.hkBase, now, nil
+        return
+    end
+
+    local last = c.hkLast
+    if last == nil then
+        c.hkLast = now -- first reading on this character
+    elseif now > last then
+        if not (last == 0 and now - last >= BOGUS_ZERO_JUMP) then
+            c.hk = (c.hk or 0) + (now - last)
+        end
+        c.hkLast = now
+    end
+    -- now < last: a bogus reading; ignore it.
+end
+
 function BT:InitTracking()
     self:RegisterEvent("PLAYER_PVP_KILLS_CHANGED")
 
@@ -34,10 +66,11 @@ function BT:PLAYER_PVP_KILLS_CHANGED()
 end
 
 local function handleCombatLog(self)
-    local _, sub, _, srcGUID, _, _, _, dstGUID, _, dstFlags = getCombatLogInfo()
+    local _, sub, _, srcGUID, _, _, _, dstGUID, dstName, dstFlags = getCombatLogInfo()
     if sub ~= "PARTY_KILL" or srcGUID ~= self.playerGUID then return end
     if not dstFlags or band(dstFlags, TYPE_PLAYER) == 0 or band(dstFlags, HOSTILE) == 0 then return end
     if not (dstGUID and dstGUID:find("^Player%-")) then return end
+    self:RememberVictim(dstGUID, dstName) -- so the kill popup can name them
 
     self:UpdateOwnProgress() -- make sure the period is current first
     local c = BloodTitheCharDB
@@ -63,7 +96,8 @@ function BT:UpdateOwnProgress(forceBroadcast)
     self:CheckRollover() -- archive the period that just ended, before our record moves on
     local c = BloodTitheCharDB
     local key = self:GetPeriod()
-    local hkNow = lifetimeHK()
+    -- Read first, so kills since the last reading still belong to the period they happened in.
+    readHonorKills(c)
 
     if c.period ~= key then
         -- Remember the final count of the period that ended, for guildmates who
@@ -73,13 +107,10 @@ function BT:UpdateOwnProgress(forceBroadcast)
             c.last = { period = old.period, hk = old.hk, kb = old.kb }
             if self.loginReminded then self:SendLast() end -- at login, SendHello does it
         end
-        c.period, c.kb, c.hkBase, c.paid, c.warned = key, 0, hkNow, false, {}
-    elseif c.hkBase == nil then
-        c.hkBase = hkNow
+        c.period, c.kb, c.hk, c.paid, c.warned = key, 0, 0, false, {}
     end
 
-    local hk = 0
-    if hkNow and c.hkBase then hk = math.max(0, hkNow - c.hkBase) end
+    local hk = c.hk or 0
     local kb = c.kb or 0
 
     local name = self:PlayerName()

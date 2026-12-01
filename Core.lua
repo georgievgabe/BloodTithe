@@ -6,7 +6,7 @@ ns.BT = BT
 _G.BloodTithe = BT
 
 BT.PREFIX = "BloodTithe"
-BT.VERSION = "0.3.0"
+BT.VERSION = "0.4.0"
 
 -- Guild rules. Officers edit these in game; they are shared over guild sync.
 BT.DEFAULTS = {
@@ -72,7 +72,8 @@ end
 ---------------------------------------------------------------------------
 -- BloodTitheDB (account): guilds[guildKey] = { config = {...}, members = { [name] = record } }
 -- record = { period = key, hk = n, kb = n, t = serverTime }
--- BloodTitheCharDB (character): { period = key, kb = n, hkBase = n, paid = bool }
+-- BloodTitheCharDB (character): { period = key, kb = n, hk = n, hkLast = n, paid = bool }
+--   hk = honorable kills this period, hkLast = last trusted lifetime HK reading
 
 function BT:InitGuild()
     if not IsInGuild() then
@@ -296,6 +297,10 @@ SlashCmdList.BLOODTITHE = function(msg)
         BT:ShowTab(msg == "shame" and "shame" or "leaders")
     elseif msg == "minimap" then
         BT:ToggleMinimapButton()
+    elseif msg == "popup" then
+        BT:ToggleKillPopup()
+    elseif msg == "popup test" or msg == "popup test paid" then
+        BT:TestKillPopup(msg == "popup test paid")
     elseif msg == "sync" then
         BT:SendHello(true)
         BT:Print("Looking for a guild member to sync with...")
@@ -319,5 +324,6 @@ SlashCmdList.BLOODTITHE = function(msg)
         BT:Print("/tithe report - post standings to officer chat (add 'guild' for guild chat)")
         BT:Print("/tithe report last - post last period's results (add 'guild' for guild chat)")
         BT:Print("/tithe minimap - show or hide the minimap button")
+        BT:Print("/tithe popup - turn the kill popup on or off ('popup test' to preview it)")
     end
 end

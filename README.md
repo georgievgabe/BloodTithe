@@ -9,7 +9,8 @@ A World of Warcraft addon for guild PvP kill quotas. Every member owes the guild
 - **Officer-controlled rules**: quota, period length (daily, weekly or monthly), counted kill type, reset day and hour (UTC), which ranks can edit the rules, and which ranks are exempt.
 - **Guild sync**: progress and rules are shared over hidden addon messages. Members who log in later catch up from one online guildmate, including missed history.
 - **History, Wall of Shame and leaderboards**: finished periods are archived so you can see who missed the tithe and who topped the charts this period, last period and all time.
-- **Reminders and toasts**: an on-screen toast when you score a kill or pay your tithe, a reminder at login, and warnings 24 hours and 2 hours before the period resets if you still owe.
+- **Kill popup**: an alert card in the style of the game's achievement and loot toasts whenever your count goes up. It names the player you killed (in their class colour) and shows a tithe progress bar filling up, with a gold version when your tithe is paid. Hover over it to keep it on screen, or click to dismiss it.
+- **Reminders**: a reminder at login, and warnings 24 hours and 2 hours before the period resets if you still owe.
 - **Officer reports**: post current standings or last period's results to officer or guild chat.
 - **Optional announcements**: officers can turn on an automatic guild chat message when someone pays their tithe.
 - **Minimap button**: shows your progress, time until reset and how many guildmates have paid. The icon turns red while you still owe.
@@ -40,6 +41,8 @@ Every guild member who should be tracked needs the addon installed.
 | `/tithe report` | Post current standings to officer chat (`/tithe report guild` for guild chat) |
 | `/tithe report last` | Post last period's results (`/tithe report last guild` for guild chat) |
 | `/tithe minimap` | Show or hide the minimap button |
+| `/tithe popup` | Turn the kill popup on or off |
+| `/tithe popup test` | Preview the kill popup (`/tithe popup test paid` for the "Tithe Paid!" version) |
 
 `/bloodtithe` works as an alias for `/tithe`.
 
@@ -67,4 +70,4 @@ Rules changes spread to everyone in the guild through sync, and the most recent 
 
 ## Version
 
-0.3.0
+0.4.0

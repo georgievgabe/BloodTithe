@@ -1,7 +1,7 @@
 ## Interface: 16001
 ## Title: |cffb00000Blood Tithe|r
 ## Notes: Guild PvP kill quotas. Pay the tithe each period and see how the whole guild is doing.
-## Version: 0.3.0
+## Version: 0.4.0
 ## SavedVariables: BloodTitheDB
 ## SavedVariablesPerCharacter: BloodTitheCharDB
 
@@ -10,6 +10,7 @@ Tracking.lua
 Sync.lua
 DataSync.lua
 Notify.lua
+KillPopup.lua
 History.lua
 UI.lua
 Minimap.lua
